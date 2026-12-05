@@ -17,6 +17,7 @@ import InicioView from '@/views/InicioView.vue'
 import InformacionCeView from '@/views/InformacionCeView.vue'
 import ActualizarView from '@/views/ActualizarView.vue'
 import NominaView from '@/views/NominaView.vue'
+import FichasView from '@/views/FichasView.vue'
 
 /* Grupos de permisos (misma fuente de verdad que config/menu.ts) */
 const DIRECCION: Rol[] = ['admin', 'director']
@@ -117,6 +118,11 @@ const router = createRouter({
       path: '/estudiantes/descargables',
       component: () => import('@/views/SeccionView.vue'),
       meta: { titulo: 'Descargables', roles: DIRECCION },
+    },
+    {
+      path: '/estudiantes/fichas',
+      component: FichasView,
+      meta: { titulo: 'Fichas', roles: ACADEMICO },
     },
     {
       path: '/estudiantes/matricular',

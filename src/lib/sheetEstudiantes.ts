@@ -419,6 +419,46 @@ export async function leerEstudiante(
   return datos
 }
 
+/* ── Fichas: lista TODAS las filas de una hoja (opcionalmente de UN grado) ──
+   La usa Estudiantes › Fichas para descargar las fichas de un grado
+   completo: cada fila trae su número, el nombre legible y sus datos con los
+   títulos canónicos (los mismos encabezados de la app). */
+export interface FilaEstudiante {
+  fila: number
+  nombre: string
+  nie: string
+  grado: string
+  datos: Record<string, string>
+}
+
+export async function listarEstudiantes(
+  hoja: HojaEstudiante,
+  grado?: string,
+): Promise<FilaEstudiante[]> {
+  const respuesta = await llamarSheet<{ ok?: boolean; filas?: unknown[] }>({
+    accion: 'listar',
+    hoja,
+    ...(grado ? { grado } : {}),
+    encabezados: encabezadosDe(hoja),
+  })
+  const filas: FilaEstudiante[] = []
+  for (const bruto of respuesta.filas ?? []) {
+    const b = bruto as { fila?: unknown; nombre?: unknown; nie?: unknown; grado?: unknown; datos?: Record<string, unknown> }
+    const datos: Record<string, string> = {}
+    for (const [titulo, valor] of Object.entries(b.datos ?? {})) {
+      datos[titulo] = String(valor ?? '')
+    }
+    filas.push({
+      fila: Number(b.fila ?? 0),
+      nombre: String(b.nombre ?? ''),
+      nie: String(b.nie ?? ''),
+      grado: String(b.grado ?? ''),
+      datos,
+    })
+  }
+  return filas
+}
+
 /* Actualiza SOLO las columnas cambiadas de una fila existente (no toca
    'Fecha de registro' ni columnas que no vengan). */
 export async function actualizarEstudiante(

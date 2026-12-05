@@ -14,6 +14,7 @@ import MatricularView from '@/views/MatricularView.vue'
 import ActualizarView from '@/views/ActualizarView.vue'
 import NominaView from '@/views/NominaView.vue'
 import InformacionCeView from '@/views/InformacionCeView.vue'
+import FichasView from '@/views/FichasView.vue'
 
 /* Nivel proyecto: notificaciones push y capa de carga global */
 import PanelNotificaciones from '@/components/ui/PanelNotificaciones.vue'
@@ -196,6 +197,9 @@ function cerrarSiMovil() {
         />
         <NominaView
           v-else-if="seccionActiva === 'estudiantes' && subseccionActiva === 'nomina'"
+        />
+        <FichasView
+          v-else-if="seccionActiva === 'estudiantes' && subseccionActiva === 'fichas'"
         />
         <InformacionCeView
           v-else-if="seccionActiva === 'configuracion' && subseccionActiva === 'informacion-ce'"

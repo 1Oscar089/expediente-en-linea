@@ -78,6 +78,7 @@ export const MENU: Seccion[] = [
       { id: 'actualizar', nombre: 'Actualizar', roles: ACADEMICO },
       { id: 'archivar', nombre: 'Archivar', roles: DIRECCION },
       { id: 'descargables', nombre: 'Descargables', roles: DIRECCION },
+      { id: 'fichas', nombre: 'Fichas', roles: ACADEMICO },
       { id: 'matricular', nombre: 'Matricular', roles: ACADEMICO },
       { id: 'nomina', nombre: 'Nomina', roles: ACADEMICO },
       { id: 'promocion', nombre: 'Promocion', roles: DIRECCION },

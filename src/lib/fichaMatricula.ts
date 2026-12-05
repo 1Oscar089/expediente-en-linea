@@ -25,6 +25,7 @@ import {
   type NivelEstudiante,
   type Parte,
 } from '@/lib/estudiantePartes'
+import { fechaCorta } from '@/lib/fechas'
 import type { InfoCE } from '@/lib/sheetConfiguracion'
 
 export interface CampoFicha {
@@ -87,10 +88,16 @@ function seccionDeCentro(nivel: NivelEstudiante, centro: InfoCE | null): Seccion
   }
 }
 
+/* El valor listo para MOSTRAR: cargarValores deja los campos de fecha en
+   ISO (yyyy-mm-dd) porque el formulario lo necesita en el input, pero la
+   ficha muestra FECHAS EN FORMATO DE EL SALVADOR dd/mm/aaaa (regla del
+   usuario). fechaCorta entiende el ISO y también lo que ya esté en
+   dd/mm/aaaa u otro formato del Sheet; si no se entiende, deja blanco. */
 function campoFicha(campo: Campo, valores: Record<string, string | string[]>): CampoFicha {
+  const valor = textoDe(valores, campo.clave)
   return {
     etiqueta: campo.etiqueta,
-    valor: textoDe(valores, campo.clave),
+    valor: campo.tipo === 'fecha' ? fechaCorta(valor) : valor,
     completo: campo.ancho === 'completo',
   }
 }
